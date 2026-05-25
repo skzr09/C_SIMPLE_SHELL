@@ -1,9 +1,19 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+
+
+/*******************************************************************************
+ * parser.c - Simple shell input reader and tokenizer
+ *
+ * Description:
+ *   This file provides functionality for reading a line of input from stdin
+ *   and parsing it into an array of tokens suitable for command execution.
+ ******************************************************************************/
 
 #define _GNU_SOURCE
 // To make getline available on some systems (e.g., older glibc versions)
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 
 /**

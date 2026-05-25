@@ -1,12 +1,17 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+/*******************************************************************************
+ * parser.h
+ *
+ * Description:
+ *   Header file for the parser functions.
+ ******************************************************************************/
 
-#define _GNU_SOURCE
-// To make getline available on some systems (e.g., older glibc versions)
+#ifndef PARSER_H
+#define PARSER_H
 
 // read line from the shell
 char *read_line();
 
 // parse the line into arguments
 char **parse_line(char *line);
+
+#endif // PARSER_H

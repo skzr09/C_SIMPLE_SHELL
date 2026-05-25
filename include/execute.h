@@ -1,6 +1,14 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <sys/wait.h>
+/*******************************************************************************
+ * execute.h
+ *
+ * Description:
+ *   Header file for the execute functions.
+ ******************************************************************************/
 
+#ifndef EXECUTE_H
+#define EXECUTE_H
+
+// function executing the command with arguments
 int execute_command(char **args);
+
+#endif /* EXECUTE_H */

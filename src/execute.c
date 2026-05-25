@@ -1,3 +1,11 @@
+/*******************************************************************************
+ * execute.c
+ *
+ * Description:
+ *   Provides execute_command() which forks a child process to run the
+ *   requested program via execvp and waits for its completion.
+ ******************************************************************************/
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -20,6 +28,8 @@ int execute_command(char **args) {
         if (execvp(args[0], args) == -1) {
             perror("myshell");
         }
+        // execvp(args[0], args) replaces the child with the command
+        // (args[0] is the program name, args is the argument list).
         exit(EXIT_FAILURE);
     } else if (pid < 0) {
         // fork error
@@ -29,6 +39,9 @@ int execute_command(char **args) {
         do {
             wpid = waitpid(pid, &status, WUNTRACED);
         } while (!WIFEXITED(status) && !WIFSIGNALED(status));
+        // The loop continues until the child either exits normally
+        // (WIFEXITED) or is killed by a signal (WIFSIGNALED).
+
     }
 
     /*

@@ -1,0 +1,80 @@
+# Concept
+
+📂 Basic Project Structure
+--------------------------------------
+Core Components
+main.c → entry point, main loop (while reading commands).
+
+parser.c / parser.h → tokenize user input into command + arguments.
+
+executor.c / executor.h → handle fork(), execvp(), waitpid() to run commands.
+
+builtins.c / builtins.h → implement built‑in commands like cd, exit.
+
+logger.c / logger.h → optional logging for debugging.
+
+Makefile / CMakeLists.txt → build system.
+
+🕒
+# Work Plan (12 Hours)
+--------------------------------------
+
+Phase 1 (3–4 hours): Core Shell
+---------------
+Read user input (getline or read).
+
+Tokenize into command + args.
+
+Fork a child process.
+
+In child: execvp() the command.
+
+In parent: waitpid() for completion.
+
+Handle exit to quit shell.
+
+Phase 2 (3–4 hours): Built‑ins & Error Handling
+---------------
+Implement cd (using chdir).
+
+Implement pwd (using getcwd).
+
+Add error messages for invalid commands.
+
+Add logging for debugging.
+
+Phase 3 (2–3 hours): Quality & Testing
+---------------
+Modularize into separate files.
+
+Add comments and header docs.
+
+Test with common commands (ls, echo, cat).
+
+Ensure memory safety (free tokens, close descriptors).
+
+🚀 Advanced Features (if time remains)
+--------------------------------------
+Pipes → support ls | grep txt.
+
+Redirection → support command > file or < file.
+
+Background jobs → support command &.
+
+Signal handling → handle Ctrl+C gracefully.
+
+Environment variables → support $PATH, export.
+
+History → store and recall previous commands.
+
+Tab completion → optional, advanced feature using readline.
+
+🎯 Key Takeaway
+--------------------------------------
+Minimum viable shell → input, parse, fork, exec, wait, exit.
+
+Medium scope → add built‑ins and error handling.
+
+Advanced scope → pipes, redirection, background jobs, signals.
+
+👉 Do you want me to draft the initial skeleton code (main loop + parser + executor) so you can start coding immediately and then expand with features as time allows?
